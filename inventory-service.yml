@@ -1,0 +1,24 @@
+# Inventory Service specific configuration
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: inventory-service
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+inventory:
+  topics:
+    order-events: ${ORDER_EVENTS_TOPIC:order-events}
+    inventory-events: ${INVENTORY_EVENTS_TOPIC:inventory-events}
+  # Default stock (productId -> quantity). Override via env or add more in code.
+  default-stock:
+    PRODUCT-001: 100
+    PRODUCT-002: 50
+    PRODUCT-003: 200

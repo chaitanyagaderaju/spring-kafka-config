@@ -1,0 +1,36 @@
+# Order Service specific configuration
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:orderdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: org.h2.Driver
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+# Kafka topics (can be overridden via env)
+order:
+  topics:
+    order-events: ${ORDER_EVENTS_TOPIC:order-events}
+    inventory-events: ${INVENTORY_EVENTS_TOPIC:inventory-events}
+    fraud-events: ${FRAUD_EVENTS_TOPIC:fraud-events}

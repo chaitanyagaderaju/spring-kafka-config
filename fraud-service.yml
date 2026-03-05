@@ -1,0 +1,21 @@
+# Fraud Service specific configuration
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: fraud-service
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+fraud:
+  topics:
+    order-events: ${ORDER_EVENTS_TOPIC:order-events}
+    fraud-events: ${FRAUD_EVENTS_TOPIC:fraud-events}
+  threshold:
+    amount: ${FRAUD_THRESHOLD_AMOUNT:50000}
